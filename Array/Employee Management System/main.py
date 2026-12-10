@@ -39,6 +39,67 @@ def getName(empid):
     index = empids.index(empid)
     return names[index]
 
+def salary_change(empid, newSalary, date_of_change):
+
+    if empid not in empids:
+        print("Employee not exits!")
+        return None
+
+    if newSalary <= 0:
+        print("Salary is absurd!")
+        return None
+
+    index = empids.index(empid)
+
+    if areWorking[index] == 'Left':
+        print("Employee left the Company!")
+        return None
+
+    joining_date = datetime.strptime(joining_dates[index], '%Y-%m-%d').date()
+    date_changed = datetime.strptime(date_of_change, '%Y-%m-%d').date()
+
+    if date_changed <= joining_date:
+        print("Date is invalid to change the Salary")
+        return None
+
+    if date_changed > date.today():
+        print("Future salary changes are not allowed!")
+        return None
+
+    if salary_change_dates[index]:
+
+        last_date_changed = datetime.strptime(salary_change_dates[index][-1][1], '%Y-%m-%d').date()
+
+        if date_changed <= last_date_changed:
+            print("Salary changes must be chronological!")
+            return None
+
+    salary_change_dates[index].append([newSalary, date_of_change])
+    salaries[index] = newSalary
+
+    return [newSalary, date_of_change]
+
+    
+
+def getDuration(empid):
+
+    if empid not in empids:
+        print("Employee not exits!")
+        return None
+
+    index = empids.index(empid)
+
+    joining = datetime.strptime(joining_dates[index], "%Y-%m-%d").date()
+    
+    if leaving_dates[index] is None:
+        leaving = date.today()
+    else:
+        leaving = datetime.strptime(leaving_dates[index], "%Y-%m-%d").date()
+
+    duration = (leaving - joining).days / 365.25
+
+    return round(duration, 2)
+
 def print_employee_details(empid):
 
     if empid not in empids:
@@ -47,18 +108,20 @@ def print_employee_details(empid):
 
     index = empids.index(empid)
 
-    joining = datetime.strptime(joining_dates[index], "%Y-%m-%d").date()
-
-    if leaving_dates[index] is None:
-        leaving = date.today()
-    else:
-        leaving = datetime.strptime(leaving_dates[index], "%Y-%m-%d").date()
-
-    duration = (leaving - joining).days / 365.25
+    duration = getDuration(empid, joining_dates[index], leaving_dates[index])
 
     print(f"Name - {names[index]}")
     print(f"Salary - {salaries[index]}")
     print(f"Status - {areWorking[index]}")
     print(f"Duration: {duration:.2f} years\n")
 
-print_employee_details(101)
+    return [names[index], salaries[index], areWorking[index], round(duration,2)]
+
+def print_employee_data():
+
+    print('Index  EmployeeID  Name  Salary  Status  Duration')
+
+    for index, empid in enumerate(empids):
+        print(f"{index}  {empid}  {names[index]}  {salaries[index]}  {areWorking[index]}  {getDuration(empid)}")
+
+print_employee_data()
