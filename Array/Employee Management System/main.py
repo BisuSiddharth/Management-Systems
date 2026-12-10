@@ -9,7 +9,7 @@ names = ['Rahul', 'Bisu', 'Aditya', 'Shashank', 'Karthik', 'Sonu']
 salaries = [10000, 12000, 16000, 20000, 21000, 23000]
 
 # We will keep historical employee data even when they left
-areWorking = ['Left', 'Working', 'Working', 'Working', 'Working', 'Left'] 
+areWorking = ['Left', 'Working', 'Working', 'Notice-Period', 'Working', 'Left'] 
 
 joining_dates = ['2020-08-09', '2019-07-06', '2020-04-03', '2021-07-02', '2020-03-02', '2020-12-09']
 
@@ -38,6 +38,40 @@ def getName(empid):
 
     index = empids.index(empid)
     return names[index]
+
+def updateEmployeeStatusToLeft(empid, leaving_date):
+
+    if empid not in empids:
+        print('Employee not exists!')
+        return False
+
+    index = empids.index(empid)
+
+    if areWorking[index] != 'Left':
+
+        joining_date = datetime.strptime(joining_dates[index], '%Y-%m-%d').date()
+
+        try:
+            leaving_date_formatted = datetime.strptime(leaving_date, '%Y-%m-%d').date()
+        except ValueError:
+            print("Invalid date format! Use YYYY-MM-DD")
+            return False
+
+        if leaving_date_formatted < joining_date or leaving_date_formatted > date.today():
+            print("Date of leaving is Invalid!")
+            return False
+        
+        if leaving_dates[index]:
+            print('Leaving date will be Updated!')
+
+        leaving_dates[index] = leaving_date
+        areWorking[index] = 'Left'
+        print(f"Status Changed to Left[EmpId:{empid}]")
+        return True
+
+    else:
+        print('Employee already left the company!')
+        return False
 
 def salary_change(empid, newSalary, date_of_change):
 
