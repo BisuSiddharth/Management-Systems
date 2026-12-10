@@ -2,20 +2,97 @@ from datetime import date, datetime
 
 #Array based Employee Managment System
 
-empids = [101, 102, 103, 104, 105, 106]
+empids = [101,
+          102,
+          103,
+          104,
+          105,
+          106]
 
-names = ['Rahul', 'Bisu', 'Aditya', 'Shashank', 'Karthik', 'Sonu']
+names = ['Rahul',
+         'Bisu', 
+         'Aditya', 
+         'Shashank', 
+         'Karthik', 
+         'Sonu']
 
-salaries = [10000, 12000, 16000, 20000, 21000, 23000]
+salaries = [35000,
+            26000, 
+            32000, 
+            31000, 
+            38000, 
+            38000]
 
 # We will keep historical employee data even when they left
-areWorking = ['Left', 'Working', 'Working', 'Notice-Period', 'Working', 'Left'] 
+areWorking = ['Left', 
+              'Working', 
+              'Working', 
+              'Notice-Period', 
+              'Working', 
+              'Left'] 
 
-joining_dates = ['2020-08-09', '2019-07-06', '2020-04-03', '2021-07-02', '2020-03-02', '2020-12-09']
+joining_dates = ['2020-08-09', 
+                 '2019-07-06', 
+                 '2020-04-03', 
+                 '2021-07-02', 
+                 '2020-03-02', 
+                 '2020-12-09']
 
-leaving_dates = ['2022-07-06', None, None, None, None, '2025-08-09']
+leaving_dates = ['2022-07-06', 
+                 None, 
+                 None, 
+                 None, 
+                 None, 
+                 '2025-08-09']
 
-salary_change_dates = [[[20000, '2021-06'], [25000, '2021-08'], [30000, '2021-11']], None, None, None, None, None]
+salary_change_dates = [
+    [
+        [15000, '2020-08-09'],
+        [20000, '2021-06-01'],
+        [25000, '2021-08-01'],
+        [30000, '2021-11-01'],
+        [35000, '2022-04-01']
+    ],
+
+    [
+        [12000, '2019-07-06'],
+        [15000, '2020-07-06'],
+        [18000, '2022-01-01'],
+        [22000, '2024-01-01'],
+        [26000, '2025-07-01']
+    ],
+
+    [
+        [16000, '2020-04-03'],
+        [19000, '2021-04-03'],
+        [23000, '2022-04-03'],
+        [28000, '2024-04-03'],
+        [32000, '2025-04-03']
+    ],
+
+    [
+        [20000, '2021-07-02'],
+        [23000, '2022-07-02'],
+        [27000, '2023-07-02'],
+        [31000, '2025-01-01']
+    ],
+
+    [
+        [21000, '2020-03-02'],
+        [24000, '2021-03-02'],
+        [28000, '2022-03-02'],
+        [33000, '2024-03-02'],
+        [38000, '2025-03-02']
+    ],
+
+    [
+        [23000, '2020-12-09'],
+        [26000, '2021-12-09'],
+        [30000, '2022-12-09'],
+        [34000, '2024-01-01'],
+        [38000, '2025-01-01']
+    ]
+]
 
 def getSal(empid):
 
@@ -158,4 +235,31 @@ def print_employee_data():
     for index, empid in enumerate(empids):
         print(f"{index}  {empid}  {names[index]}  {salaries[index]}  {areWorking[index]}  {getDuration(empid)}")
 
-print_employee_data()
+def print_salary_data(empid):
+
+    if empid not in empids:
+        print('Employee not exists!')
+        return None
+
+    index = empids.index(empid)
+
+    salary_changes_emp = salary_change_dates[index]
+
+    if not salary_changes_emp:
+        if areWorking[index] != 'Left':
+            print(f"Employee[EmpId:{empid}], Salary not changes since joining!")
+        else:
+            print(f"Employee[EmpId:{empid}] left the Company!")
+        return []
+
+    print(f"Records of Salary Changes of Employee[Joined on {joining_dates[index]}]:")
+
+    for salary_change in salary_changes_emp:
+        print(f"Salary changed to {salary_change[0]} on {salary_change[1]}")
+
+    print(f"Current Salary[EmpId:{empid}] = ₹{salaries[index]}")
+
+    return salary_changes_emp    
+    
+print_salary_data(102)
+    
