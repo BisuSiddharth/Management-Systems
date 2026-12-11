@@ -1,3 +1,5 @@
+from datetime import date, datetime
+
 empids = [101,
           102,
           103,
@@ -169,5 +171,80 @@ attendance = [
         ['P', '2020-12-18']
     ]
 ]
+
+def markAttendance(empid, newDate, Status):
+
+    if empid not in empids:
+        print('Employee not exists!')
+        return False
+
+    index = empids.index(empid)
+
+    joining_date = datetime.strptime(joining_date[index], '%Y-%m-%d').date()
+
+    if not leaving_dates[index]:
+        leaving_date = date.today()
+    else:
+        leaving_date = datetime.strptime(leaving_dates[index], '%Y-%m-%d').date()
+
+    new_date = datetime.strptime(newDate, '%Y-%m-%d').date()
+
+    if new_date < joining_date and new_date > leaving_date:
+        print("Date is not in valid range.")
+        return False
+
+    attendance[index].append([Status, newDate])
+    return [Status, newDate]
+    
+
+def print_attendance_report(empid):
+    if empid not in empids:
+        print('Employee not exists!')
+        return None
+
+    index = empids.index(empid)
+
+    attendance_emp = attendance[index]
+
+    if not attendance_emp:
+        print("Employee don't have any records!")
+        return None
+
+    present = 0
+    absent = 0
+    leave = 0
+    holiday = 0
+    missing = 0
+
+    for record in attendance_emp:
+        if record[0] == 'P':
+            present += 1
+        elif record[0] == 'A':
+            absent += 1
+        elif record[0] == 'L':
+            leave += 1
+        elif record[0] == 'H':
+            holiday += 1
+        else:
+            missing += 1
+
+    total_working_days = present + absent
+
+    print('----------------')
+    print(f'Total Working Days: {total_working_days}')
+    
+    if total_working_days == 0:
+        print("Employee not yet have an applicable working day!")
+    else:
+        print(f'Present Percentage : {round(100 * present / total_working_days, 2)}')
+        print(f'Absent Percentage : {round(100 * absent / total_working_days, 2)}')
+    print(f'Number of Leaves : {leave}')
+    print(f"Number of Holidays : {holiday}")
+    print(f'Number of missing attendance dates : {missing}')
+    print('----------------')
+
+print_attendance_report(101)
+
+
 
 
