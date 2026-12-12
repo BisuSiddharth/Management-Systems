@@ -172,6 +172,47 @@ attendance = [
     ]
 ]
 
+def validateDate(empid, date):
+
+    if empid not in empids:
+        print('Employee not exists!')
+        return False
+
+    index = empids.index(empid)
+
+    joining_date = datetime.strptime(joining_dates[index], '%Y-%m-%d').date()
+
+    if not leaving_dates[index]:
+        leaving_date = date.today()
+    else:
+        leavind_date = datetime.strptime(leaving_dates[index], '%Y-%m-%d').date()
+
+    this_date = datetime.strptime(date, '%Y-%m-%d').date()
+
+    if this_date < joining_date and this_date > leaving_date:
+        return False
+    else:
+        return True
+
+def updateAttendance(empid, newStatus, date_of_change):
+
+    if empid not in empids:
+        print('Employee not exists!')
+        return False
+
+    index = empids.index(empid)
+
+    attendance_emp = attendance[index]
+
+    for record in attendance_emp:
+        if record[1] == date_of_change:
+            record[0] = newStatus
+            print("Record Updated! Thanks HR")
+            return True
+
+    attendance[index].append([newStatus, date_of_change])
+    
+
 def markAttendance(empid, newDate, Status):
 
     if empid not in empids:
