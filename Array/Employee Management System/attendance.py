@@ -230,22 +230,21 @@ def markAttendance(empid, newDate, Status):
 
     if empid not in empids:
         print('Employee not exists!')
-        return False
+        return None
+
+    if Status not in ['P', 'A', 'L', 'H']:
+        print('Invalid attendance status!')
+        return None
+
+    if not validateDate(empid, newDate):
+        print("Date is invalid for Employee's timeline")
+        return None
 
     index = empids.index(empid)
 
-    joining_date = datetime.strptime(joining_date[index], '%Y-%m-%d').date()
-
-    if not leaving_dates[index]:
-        leaving_date = date.today()
-    else:
-        leaving_date = datetime.strptime(leaving_dates[index], '%Y-%m-%d').date()
-
-    new_date = datetime.strptime(newDate, '%Y-%m-%d').date()
-
-    if new_date < joining_date and new_date > leaving_date:
-        print("Date is not in valid range.")
-        return False
+    if any(record[1] == newDate for record in attendance[index]):
+        print('Attendance already exists on the following date!')
+        return None
 
     attendance[index].append([Status, newDate])
     return [Status, newDate]
