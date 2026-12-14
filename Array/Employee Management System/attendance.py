@@ -180,14 +180,19 @@ def validateDate(empid, date):
 
     index = empids.index(empid)
 
-    joining_date = datetime.strptime(joining_dates[index], '%Y-%m-%d').date()
+    try:
+        joining_date = datetime.strptime(joining_dates[index], '%Y-%m-%d').date()
 
-    if not leaving_dates[index]:
-        leaving_date = date.today()
-    else:
-        leavind_date = datetime.strptime(leaving_dates[index], '%Y-%m-%d').date()
+        if not leaving_dates[index]:
+            leaving_date = date.today()
+        else:
+            leaving_date = datetime.strptime(leaving_dates[index], '%Y-%m-%d').date()
 
-    this_date = datetime.strptime(date, '%Y-%m-%d').date()
+        this_date = datetime.strptime(date, '%Y-%m-%d').date()
+
+    except ValueError:
+        print('Invalid date format!')
+        return False
 
     if this_date < joining_date and this_date > leaving_date:
         return False
@@ -200,8 +205,15 @@ def updateAttendance(empid, newStatus, date_of_change):
         print('Employee not exists!')
         return False
 
-    index = empids.index(empid)
+    if newStatus not in ['P', 'A', 'L', 'H']:
+        print('Invalid attendance status!')
+        return False
 
+    if not validateDate(empid, date_of_change):
+        print("Date is invalid for Employee's timeline")
+        return False
+
+    index = empids.index(empid)
     attendance_emp = attendance[index]
 
     for record in attendance_emp:
@@ -211,6 +223,7 @@ def updateAttendance(empid, newStatus, date_of_change):
             return True
 
     attendance[index].append([newStatus, date_of_change])
+    return True
     
 
 def markAttendance(empid, newDate, Status):
