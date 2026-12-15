@@ -1,5 +1,5 @@
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 # Array based Employee Management System
 
@@ -109,6 +109,42 @@ def validateDate(empid, new_date):
         return False
 
     return True
+
+
+def addEmployee():
+
+    try:
+        date_of_joining = input('Enter Date of Joining[yyyy-mm-dd]: ')
+        this_date = datetime.strptime(date_of_joining, '%Y-%m-%d').date()
+    except ValueError:
+        print('Input Valid Date.')
+        return False
+
+    today = date.today()
+    thirty_days_ago = today - timedelta(days=30)
+
+    if this_date < thirty_days_ago or this_date > today:
+        print('Date is out of bound!')
+        return False
+
+    new_empid = max(empids) + 1
+    name = input("Enter First Name: ")
+
+    try:
+        sal = int(input("Enter Salary: "))
+    except ValueError:
+        print('Salary is not valid.')
+        return False
+
+    joining_dates.append(date_of_joining)
+
+    empids.append(new_empid)
+    names.append(name)
+    salaries.append(sal)
+    areWorking.append('Working')
+
+    return True
+
 
 
 def getSal(empid):
