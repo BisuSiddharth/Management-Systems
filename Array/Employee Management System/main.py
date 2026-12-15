@@ -12,6 +12,15 @@ salaries = [35000, 26000, 32000, 31000, 38000, 38000]
 # We will keep historical employee data even when they leave
 areWorking = ['Left', 'Working', 'Working', 'Notice-Period', 'Working', 'Left']
 
+departments = [
+    'Engineering',
+    'HR',
+    'Engineering',
+    'Finance',
+    'Marketing',
+    'Engineering'
+]
+
 joining_dates = [
     '2020-08-09',
     '2019-07-06',
@@ -145,7 +154,36 @@ def addEmployee():
 
     return True
 
+def getTotalEmployees():
+    return len(empids)
 
+def getActiveEmployees():
+    
+    count = 0
+
+    for i in areWorking:
+        if i != 'Left':
+            count += 1
+    return count
+
+def getEmployeesOnNotice():
+
+    count = 0
+
+    for i in areWorking:
+        if i == 'Notice-Period':
+            count += 1
+    return count
+
+def getEmployeesLeft():
+
+    count = 0
+
+    for i in areWorking:
+        if i == 'Left':
+            count += 1
+
+    return count    
 
 def getSal(empid):
 
@@ -338,5 +376,6 @@ def print_salary_data(empid):
 
 
 if __name__ == '__main__':
-    print_employee_details(102)
-    print_salary_data(102)
+    # print_employee_details(102)
+    # print_salary_data(102)
+    print_employee_data()
