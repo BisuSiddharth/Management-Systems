@@ -327,13 +327,13 @@ def print_employee_details(empid):
 
 def print_employee_data():
 
-    print('Index  EmployeeID  Name  Salary  Status  Duration')
+    print('Index  EmployeeID  Name  Department  Salary  Status  Duration')
 
     for index, empid in enumerate(empids):
         duration = getDuration(empid)
 
         print(
-            f'{index}  {empid}  {names[index]}  '
+            f'{index}  {empid}  {names[index]}  {departments[index]}'
             f'{salaries[index]}  {areWorking[index]}  {duration}'
         )
 
