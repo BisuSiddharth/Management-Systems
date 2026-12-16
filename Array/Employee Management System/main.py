@@ -185,6 +185,19 @@ def getEmployeesLeft():
 
     return count    
 
+def getDepartment(empid):
+
+    if empid not in empids:
+        print('Employee not exists!')
+        return None
+
+    index = empids.index(empid)
+
+    if areWorking[index] == 'Left':
+        print('Employee Left the company!')
+
+    return departments[index]
+
 def getSal(empid):
 
     if empid not in empids:
@@ -209,7 +222,7 @@ def getName(empid):
     return names[index]
 
 
-def updateEmployeeStatusToLeft(empid, leaving_date):
+def resignEmployee(empid, leaving_date):
 
     if empid not in empids:
         print('Employee not exists!')

@@ -174,6 +174,9 @@ attendance = [
 
 from main import validateDate
 
+def isValidAttendance(status):
+    return status in ['P', 'A', 'L', 'H']
+
 def updateAttendance(empid, newStatus, date_of_change):
 
     if empid not in empids:
