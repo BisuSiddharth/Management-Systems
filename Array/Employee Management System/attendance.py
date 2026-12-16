@@ -183,7 +183,7 @@ def updateAttendance(empid, newStatus, date_of_change):
         print('Employee not exists!')
         return False
 
-    if newStatus not in ['P', 'A', 'L', 'H']:
+    if not isValidAttendance(newStatus):
         print('Invalid attendance status!')
         return False
 
@@ -210,7 +210,7 @@ def markAttendance(empid, newDate, Status):
         print('Employee not exists!')
         return None
 
-    if Status not in ['P', 'A', 'L', 'H']:
+    if not isValidAttendance(Status):
         print('Invalid attendance status!')
         return None
 
