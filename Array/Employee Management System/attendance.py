@@ -210,7 +210,7 @@ def markAttendance(empid, newDate, Status):
         print('Employee not exists!')
         return None
 
-    if not isValidAttendance(Status):
+    if not isValidAttendance(Status) or Status != 'M':
         print('Invalid attendance status!')
         return None
 
