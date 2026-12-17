@@ -216,6 +216,7 @@ def getEmployeesByAttendanceStatus(date, status):
 
             if record[1] == date and record[0] == status:
                 employees.append([empids[index], names[index]])
+                
         return employees
 
 def markAttendance(empid, newDate, Status):
