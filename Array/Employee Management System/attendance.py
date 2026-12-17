@@ -202,7 +202,21 @@ def updateAttendance(empid, newStatus, date_of_change):
 
     attendance[index].append([newStatus, date_of_change])
     return True
-    
+
+def getEmployeesByAttendanceStatus(date, status):
+
+    employees = []
+
+    for index, records in enumerate(attendance):
+
+        if areWorking[index] == 'Left':
+            continue #next employee
+
+        for record in records:
+
+            if record[1] == date and record[0] == status:
+                employees.append([empids[index], names[index]])
+        return employees
 
 def markAttendance(empid, newDate, Status):
 
@@ -274,7 +288,8 @@ def print_attendance_report(empid):
     print(f'Number of missing attendance dates : {missing}')
     print('----------------')
 
-print_attendance_report(101)
+if __name__ == '__main__':
+    print_attendance_report(101)
 
 
 
