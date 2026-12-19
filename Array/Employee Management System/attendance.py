@@ -242,6 +242,46 @@ def markAttendance(empid, newDate, Status):
     attendance[index].append([Status, newDate])
     return [Status, newDate]
     
+# always try to simplify your loops in functions to make to understandable for others.
+
+def getAttendancePercentage(empid, month):
+
+    if empid not in empids:
+        print('Employee not exists!')
+        return None
+
+    index = empids.index(empid)
+
+    if areWorking[index] == 'Left':
+        print('Employee Left the Company!')
+        return None
+
+    records = attendance[index]
+
+    present = 0
+    absent = 0
+
+    for record in records:
+
+        if record[1][:7] != month or record[0] not in ['A', 'P']:
+            continue
+
+        if record[0] == 'A':
+            absent += 1
+        else:
+            present += 1
+
+    total_working_days = present + absent
+
+    if total_working_days == 0:
+        print("Employee didn't had any working day in that month!")
+        return None
+
+    percentage = round(100 * (present / total_working_days), 2)
+
+    print(f'Employee[EmpId:{empid}] Attendance = {percentage}%')
+    return percentage
+
 
 def print_attendance_report(empid):
     if empid not in empids:
@@ -290,7 +330,7 @@ def print_attendance_report(empid):
     print('----------------')
 
 if __name__ == '__main__':
-    print_attendance_report(101)
+    getAttendancePercentage(102, '2019-07')
 
 
 
