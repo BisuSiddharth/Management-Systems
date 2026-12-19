@@ -282,6 +282,40 @@ def getAttendancePercentage(empid, month):
     print(f'Employee[EmpId:{empid}] Attendance = {percentage}%')
     return percentage
 
+def getMonthlyAttendance(empid, month):
+
+    if empid not in empids:
+        print('Employee not exists!')
+        return None
+
+    index = empids.index(empid)
+
+    if areWorking[index] == 'Left':
+        print('Employee Left the Company!')
+        return None
+
+    records = attendance[index]
+
+    if not any(record[1][:7] == month for record in records):
+        print(f"Month[{month}]'s records of Employee[EmpId:{empid}] doesn't exists!")
+        return None
+
+    print(f"Employee ID: {empid}")
+    print(f"Month: {month}")
+    print("Date  Status")
+
+    month_records = []
+
+    for record in records:
+
+        if record[1][:7] != month:
+            continue
+        
+        month_records.append(record)
+        print(f'{record[1]}  {record[0]}')
+
+    return month_records
+
 
 def print_attendance_report(empid):
     if empid not in empids:
