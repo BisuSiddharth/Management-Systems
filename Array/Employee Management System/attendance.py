@@ -315,6 +315,39 @@ def getMonthlyAttendance(empid, month):
     
     return month_records
 
+def getYearlyAttendance(empid, year):
+
+    if not empid in empids:
+        print('Employee not exists!')
+        return None
+
+    index = empids.index(empid)
+
+    if areWorking[index] == 'Left':
+        print("Employee Left the Company!")
+        return None
+
+    records = attendance[index]
+    year_records = []
+
+    print(f"Employee ID: {empid}")
+    print(f"Year: {year}")
+    print("Date  Status")
+
+    for record in records:
+
+        if record[1][:4] != year:
+            continue
+
+        year_records.append(record)
+        print(f"{record[1]}  {record[0]}")
+
+    if not year_records:
+        print(f"Year[{year}]'s records of Employee[EmpId:{empid}] doesn't exists!")
+        return None
+
+    return year_records
+        
 
 def print_attendance_report(empid):
     if empid not in empids:
