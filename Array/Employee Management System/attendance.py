@@ -295,16 +295,11 @@ def getMonthlyAttendance(empid, month):
         return None
 
     records = attendance[index]
-
-    if not any(record[1][:7] == month for record in records):
-        print(f"Month[{month}]'s records of Employee[EmpId:{empid}] doesn't exists!")
-        return None
+    month_records = []
 
     print(f"Employee ID: {empid}")
     print(f"Month: {month}")
     print("Date  Status")
-
-    month_records = []
 
     for record in records:
 
@@ -314,6 +309,10 @@ def getMonthlyAttendance(empid, month):
         month_records.append(record)
         print(f'{record[1]}  {record[0]}')
 
+    if not month_records:
+            print(f"Month[{month}]'s records of Employee[EmpId:{empid}] doesn't exists!")
+            return None
+    
     return month_records
 
 
