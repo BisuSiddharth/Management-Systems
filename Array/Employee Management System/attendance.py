@@ -172,6 +172,13 @@ attendance = [
     ]
 ]
 
+holidays = [
+    ["2025-01-26", "Republic Day"],
+    ["2025-03-14", "Holi"],
+    ["2025-08-15", "Independence Day"],
+    ["2025-10-02", "Gandhi Jayanti"]
+]
+
 from main import validateDate
 
 def isValidAttendance(status):
@@ -347,7 +354,75 @@ def getYearlyAttendance(empid, year):
         return None
 
     return year_records
-        
+
+def getMissingAttendance(date):
+
+    employee_missed = []
+
+    for index, records in enumerate(attendance):
+
+        if areWorking[index] == 'Left':
+            continue
+
+        for record in records:
+
+            if record[1] == date and record[0] == 'M':
+                employee_missed.append([empids[index], names[index]])
+                break
+
+    if not employee_missed:
+        print("No missing records found!")
+        return None
+
+    return employee_missed
+
+def displayCompanyAttendance(date):
+
+    if any(holiday[0] == date for holiday in holidays):
+        print(f"Date[{date}] was a Holiday!")
+        return None
+
+    werePresent = 0
+    wereAbsent = 0
+    wereOnLeave = 0
+    Pending = 0
+
+    for index, records in enumerate(attendance):
+
+        if areWorking[index] == 'Left':
+            continue
+
+        for record in records:
+
+            if record[1] != date:
+                continue
+
+            if record[0] == 'P':
+                werePresent += 1
+
+            elif record[0] == 'A':
+                wereAbsent += 1
+
+            elif record[0] == 'L':
+                wereOnLeave += 1
+
+            elif record[0] == 'M':
+                Pending += 1
+
+            else:
+                print(f"Some anomaly detected at Employee[EmpId:{empids[index]}]'s records at date {date}")
+                return None
+
+            break
+
+    print(f"Attendance Summary of Date[{date}]")
+    print("<--- Number of Employees --->")
+    print(f"Were Present = {werePresent}")
+    print(f"Were Absent = {wereAbsent}")
+    print(f"Were on Leave = {wereOnLeave}")
+
+    return [werePresent, wereAbsent, wereOnLeave, Pending]
+            
 
 def print_attendance_report(empid):
     if empid not in empids:
