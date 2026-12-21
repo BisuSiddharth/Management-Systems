@@ -382,20 +382,32 @@ def displayCompanyAttendance(date):
         print(f"Date[{date}] was a Holiday!")
         return None
 
+    Left = 0
     werePresent = 0
     wereAbsent = 0
     wereOnLeave = 0
     Pending = 0
+    Missing = 0
+    Anomalies = 0
 
     for index, records in enumerate(attendance):
 
         if areWorking[index] == 'Left':
+            Left += 1
             continue
+
+        is_found = False
 
         for record in records:
 
+            if len(record) != 2:
+                Anomalies += 1
+                continue
+            
             if record[1] != date:
                 continue
+
+            is_found = True
 
             if record[0] == 'P':
                 werePresent += 1
@@ -411,19 +423,24 @@ def displayCompanyAttendance(date):
 
             else:
                 print(f"Some anomaly detected at Employee[EmpId:{empids[index]}]'s records at date {date}")
-                return None
+                Anomalies += 1
 
             break
 
+        if not is_found:
+            Missing += 1
+
     print(f"Attendance Summary of Date[{date}]")
     print("<--- Number of Employees --->")
+    print(f"Active Employees = {len(empids) - Left}")
     print(f"Were Present = {werePresent}")
     print(f"Were Absent = {wereAbsent}")
     print(f"Were on Leave = {wereOnLeave}")
+    print(f"Missing = {Missing}")
+    print(f"Anomalies = {Anomalies}")
 
-    return [werePresent, wereAbsent, wereOnLeave, Pending]
+    return [werePresent, wereAbsent, wereOnLeave, Pending, Missing]
 
-            
 
 def print_attendance_report(empid):
     if empid not in empids:
