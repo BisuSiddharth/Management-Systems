@@ -422,6 +422,7 @@ def displayCompanyAttendance(date):
     print(f"Were on Leave = {wereOnLeave}")
 
     return [werePresent, wereAbsent, wereOnLeave, Pending]
+
             
 
 def print_attendance_report(empid):
