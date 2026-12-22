@@ -389,6 +389,6 @@ def print_salary_data(empid):
 
 
 if __name__ == '__main__':
-    # print_employee_details(102)
-    # print_salary_data(102)
+    print_employee_details(102)
+    print_salary_data(102)
     print_employee_data()
