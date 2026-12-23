@@ -1,3 +1,5 @@
+from main import empids, validateDate
+
 leave_ids = [501, 502, 503]
 leave_empids = [101, 102, 101]
 leave_types = ["Casual", "Sick", "Earned"]
@@ -14,3 +16,7 @@ leave_status = ["Pending", "Approved", "Rejected"]
 # getLeaveHistory()	Displays employee's leave history
 # getPendingLeaves()	Displays requests awaiting approval
 # getLeaveBalance()	Calculates remaining leave balance
+
+def applyLeave(empid, start_date, leave_date, leave_type, reason):
+    pass
+    
