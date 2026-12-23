@@ -376,6 +376,7 @@ def getMissingAttendance(date):
 
     return employee_missed
 
+
 def displayCompanyAttendance(date):
 
     if any(holiday[0] == date for holiday in holidays):
@@ -400,10 +401,10 @@ def displayCompanyAttendance(date):
 
         for record in records:
 
+            # Malformed record: cannot reliably identify its date
             if len(record) != 2:
-                Anomalies += 1
                 continue
-            
+
             if record[1] != date:
                 continue
 
@@ -422,7 +423,10 @@ def displayCompanyAttendance(date):
                 Pending += 1
 
             else:
-                print(f"Some anomaly detected at Employee[EmpId:{empids[index]}]'s records at date {date}")
+                print(
+                    f"Anomaly detected at Employee[EmpId:{empids[index]}] "
+                    f"for date {date}"
+                )
                 Anomalies += 1
 
             break
@@ -430,16 +434,26 @@ def displayCompanyAttendance(date):
         if not is_found:
             Missing += 1
 
-    print(f"Attendance Summary of Date[{date}]")
+    Active = len(empids) - Left
+
+    print(f"\nAttendance Summary of Date[{date}]")
     print("<--- Number of Employees --->")
-    print(f"Active Employees = {len(empids) - Left}")
+    print(f"Active Employees = {Active}")
     print(f"Were Present = {werePresent}")
     print(f"Were Absent = {wereAbsent}")
     print(f"Were on Leave = {wereOnLeave}")
+    print(f"Pending Verification = {Pending}")
     print(f"Missing = {Missing}")
     print(f"Anomalies = {Anomalies}")
 
-    return [werePresent, wereAbsent, wereOnLeave, Pending, Missing]
+    return [
+        werePresent,
+        wereAbsent,
+        wereOnLeave,
+        Pending,
+        Missing,
+        Anomalies
+    ]
 
 
 def print_attendance_report(empid):
