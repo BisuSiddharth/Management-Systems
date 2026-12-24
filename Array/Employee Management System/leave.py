@@ -1,11 +1,80 @@
-from main import empids, validateDate
+from main import empids, areWorking, holidays, validateDate
+from datetime import datetime, timedelta
 
-leave_ids = [501, 502, 503]
-leave_empids = [101, 102, 101]
-leave_types = ["Casual", "Sick", "Earned"]
-leave_start_dates = ["2026-12-24", "2026-12-25", "2026-12-28"]
-leave_end_dates = ["2026-12-25", "2026-12-25", "2026-12-29"]
-leave_status = ["Pending", "Approved", "Rejected"]
+
+leave_ids = [
+    501, 502, 503, 504, 505,
+    506, 507, 508, 509, 510,
+    511, 512, 513, 514, 515,
+    516, 517, 518, 519, 520
+]
+
+leave_empids = [
+    101, 102, 101, 103, 104,
+    105, 102, 106, 103, 101,
+    104, 105, 106, 102, 103,
+    101, 105, 104, 106, 102
+]
+
+leave_types = [
+    "Casual", "Sick", "Earned", "Casual", "Sick",
+    "Earned", "Casual", "Sick", "Earned", "Casual",
+    "Sick", "Earned", "Casual", "Sick", "Casual",
+    "Earned", "Casual", "Sick", "Earned", "Casual"
+]
+
+leave_start_dates = [
+    "2026-12-24", "2026-12-25", "2026-12-28", "2026-12-26",
+    "2026-12-20", "2026-12-22", "2026-12-29", "2026-12-23",
+    "2026-12-15", "2026-12-30", "2026-12-18", "2026-12-19",
+    "2026-12-21", "2026-12-27", "2026-12-10", "2026-12-05",
+    "2026-12-12", "2026-12-08", "2026-12-14", "2026-12-31"
+]
+
+leave_end_dates = [
+    "2026-12-25", "2026-12-25", "2026-12-29", "2026-12-27",
+    "2026-12-20", "2026-12-24", "2026-12-30", "2026-12-23",
+    "2026-12-17", "2026-12-31", "2026-12-19", "2026-12-21",
+    "2026-12-22", "2026-12-27", "2026-12-12", "2026-12-07",
+    "2026-12-13", "2026-12-09", "2026-12-16", "2026-12-31"
+]
+
+leave_reasons = [
+    "Personal work",
+    "Fever and cold",
+    "Family function",
+    "Personal appointment",
+    "Medical checkup",
+    "Visiting hometown",
+    "Personal work",
+    "Not feeling well",
+    "Family vacation",
+    "Personal commitment",
+    "Fever",
+    "Out of station",
+    "Urgent personal work",
+    "Health issue",
+    "Family event",
+    "Travel plans",
+    "Personal work",
+    "Doctor appointment",
+    "Family function",
+    "Personal commitment"
+]
+
+leave_status = [
+    "Pending", "Approved", "Rejected", "Pending", "Approved",
+    "Approved", "Pending", "Approved", "Rejected", "Pending",
+    "Approved", "Cancelled", "Pending", "Rejected", "Approved",
+    "Cancelled", "Pending", "Approved", "Rejected", "Pending"
+]
+
+leave_days = [
+    1, 1, 2, 1, 1,
+    3, 2, 1, 3, 2,
+    2, 2, 2, 1, 2,
+    1, 2, 2, 3, 1
+]
 
 
 # Function	Responsibility
@@ -17,6 +86,112 @@ leave_status = ["Pending", "Approved", "Rejected"]
 # getPendingLeaves()	Displays requests awaiting approval
 # getLeaveBalance()	Calculates remaining leave balance
 
-def applyLeave(empid, start_date, leave_date, leave_type, reason):
-    pass
+
+def applyLeave(empid, start_date, end_date, leave_type, reason):
+
+    # 1. Validate employee
+    if empid not in empids:
+        print("Employee does not exist!")
+        return None
+
+    emp_index = empids.index(empid)
+
+    if areWorking[emp_index] == "Left":
+        print("Employee has left the company!")
+        return None
+
+    # 2. Validate leave type
+    allowed_leave_types = ["Casual", "Sick", "Earned"]
+
+    if leave_type not in allowed_leave_types:
+        print("Invalid leave type!")
+        return None
+
+    # 3. Validate dates
+    try:
+        start = datetime.strptime(start_date, "%Y-%m-%d").date()
+        end = datetime.strptime(end_date, "%Y-%m-%d").date()
+
+    except ValueError:
+        print("Invalid date format! Use YYYY-MM-DD.")
+        return None
+
+    if start > end:
+        print("Start date cannot be after end date!")
+        return None
+
+    # 4. Validate reason
+    if not reason or not reason.strip():
+        print("Leave reason cannot be empty!")
+        return None
+
+    # 5. Check overlapping leave requests
+    for i in range(len(leave_ids)):
+
+        if leave_empids[i] != empid:
+            continue
+
+        if leave_status[i] not in ["Pending", "Approved"]:
+            continue
+
+        existing_start = datetime.strptime(
+            leave_start_dates[i], "%Y-%m-%d"
+        ).date()
+
+        existing_end = datetime.strptime(
+            leave_end_dates[i], "%Y-%m-%d"
+        ).date()
+
+        # Two date ranges overlap
+        if start <= existing_end and end >= existing_start:
+            print(
+                f"Leave overlaps with existing request "
+                f"[Leave ID: {leave_ids[i]}]"
+            )
+            return None
+
+    # 6. Calculate applicable leave days
+    total_leave_days = 0
+    current_date = start
+
+    while current_date <= end:
+
+        date_string = current_date.strftime("%Y-%m-%d")
+
+        is_holiday = any(
+            holiday[0] == date_string for holiday in holidays
+        )
+
+        is_sunday = current_date.weekday() == 6
+
+        if not is_holiday and not is_sunday:
+            total_leave_days += 1
+
+        current_date += timedelta(days=1)
+
+    if total_leave_days == 0:
+        print("No applicable leave days in the selected period!")
+        return None
+
+    # 7. Generate Leave ID
+    leave_id = max(leave_ids, default=500) + 1
+
+    # 8. Store leave request
+    leave_ids.append(leave_id)
+    leave_empids.append(empid)
+    leave_types.append(leave_type)
+    leave_start_dates.append(start_date)
+    leave_end_dates.append(end_date)
+    leave_reasons.append(reason.strip())
+    leave_status.append("Pending")
+    leave_days.append(total_leave_days)
+
+    print(f"Leave request submitted successfully!")
+    print(f"Leave ID: {leave_id}")
+    print(f"Employee ID: {empid}")
+    print(f"Applicable Leave Days: {total_leave_days}")
+    print("Status: Pending HR Approval")
+
+    return leave_id
+
     
