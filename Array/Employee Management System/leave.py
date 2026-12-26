@@ -221,5 +221,4 @@ def getPendingLeaves():
     print(
         f"Total number of Leaves Pending: {countPending}"
     )
-
     return countPending
