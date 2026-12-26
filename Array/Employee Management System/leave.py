@@ -89,7 +89,6 @@ leave_days = [
 
 def applyLeave(empid, start_date, end_date, leave_type, reason):
 
-    # 1. Validate employee
     if empid not in empids:
         print("Employee does not exist!")
         return None
@@ -100,14 +99,12 @@ def applyLeave(empid, start_date, end_date, leave_type, reason):
         print("Employee has left the company!")
         return None
 
-    # 2. Validate leave type
     allowed_leave_types = ["Casual", "Sick", "Earned"]
 
     if leave_type not in allowed_leave_types:
         print("Invalid leave type!")
         return None
 
-    # 3. Validate dates
     try:
         start = datetime.strptime(start_date, "%Y-%m-%d").date()
         end = datetime.strptime(end_date, "%Y-%m-%d").date()
@@ -194,4 +191,35 @@ def applyLeave(empid, start_date, end_date, leave_type, reason):
 
     return leave_id
 
-    
+
+def getPendingLeaves():
+
+    countPending = 0
+
+    if not leave_empids:
+        print("No Leaves exists!")
+        return None
+
+    if all(leave_stat != "Pending" for leave_stat in leave_status):
+        print("No Leaves are Pending!")
+        return None
+
+    print(
+        "<------Pending Leaves List------>"
+    )
+
+    for index in range(len(leave_empids)):
+
+        if leave_status[index] != "Pending":
+            continue
+
+        print(
+            f"Leave EmpId: {leave_empids[index]}, Leave Reason: {leave_reasons[index]}"
+        )
+        countPending += 1
+
+    print(
+        f"Total number of Leaves Pending: {countPending}"
+    )
+
+    return countPending
