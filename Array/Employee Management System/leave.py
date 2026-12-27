@@ -1,4 +1,4 @@
-from main import empids, areWorking, holidays, validateDate
+from main import empids, areWorking, holidays,attendance, validateDate
 from datetime import datetime, timedelta
 
 
@@ -223,3 +223,97 @@ def getPendingLeaves():
     )
     
     return countPending
+
+
+def approveLeave(leave_id):
+
+    if leave_id not in leave_ids:
+        print("Leave Request does not exist!")
+        return False
+
+    index = leave_ids.index(leave_id)
+
+    if leave_status[index] != "Pending":
+        print(f"Cannot approve! Current Status: {leave_status[index]}")
+        return False
+
+    empid = leave_empids[index]
+
+    if empid not in empids:
+        print("Employee record does not exist!")
+        return False
+
+    emp_index = empids.index(empid)
+
+    if areWorking[emp_index] == "Left":
+        print("Employee has left the company!")
+        return False
+
+    start = datetime.strptime(
+        leave_start_dates[index], "%Y-%m-%d"
+    ).date()
+
+    end = datetime.strptime(
+        leave_end_dates[index], "%Y-%m-%d"
+    ).date()
+
+    dates_to_update = []
+    current_date = start
+
+    while current_date <= end:
+
+        date_string = current_date.strftime("%Y-%m-%d")
+
+        is_holiday = any(
+            holiday[0] == date_string for holiday in holidays
+        )
+
+        is_sunday = current_date.weekday() == 6
+
+        if not is_holiday and not is_sunday:
+
+            matching_records = [
+                record for record in attendance[emp_index]
+                if len(record) == 2 and record[1] == date_string
+            ]
+
+            if len(matching_records) > 1:
+                print(f"Duplicate attendance records found: {date_string}")
+                return False
+
+            if matching_records:
+                status = matching_records[0][0]
+
+                if status != "M":
+                    print(
+                        f"Attendance conflict on {date_string}: "
+                        f"Current Status = {status}"
+                    )
+                    return False
+
+            dates_to_update.append(date_string)
+
+        current_date += timedelta(days=1)
+
+    for date_string in dates_to_update:
+
+        existing_record = next(
+            (
+                record for record in attendance[emp_index]
+                if len(record) == 2 and record[1] == date_string
+            ),
+            None
+        )
+
+        if existing_record:
+            existing_record[0] = "L"
+        else:
+            attendance[emp_index].append(["L", date_string])
+
+    leave_status[index] = "Approved"
+
+    print(f"Leave Request[{leave_id}] Approved Successfully!")
+    print(f"Employee ID: {empid}")
+    print(f"Attendance Updated for {len(dates_to_update)} Days")
+
+    return True
