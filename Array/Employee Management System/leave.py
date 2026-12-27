@@ -236,7 +236,7 @@ def approveLeave(leave_id):
     if leave_status[index] != "Pending":
         print(f"Cannot approve! Current Status: {leave_status[index]}")
         return False
-
+ 
     empid = leave_empids[index]
 
     if empid not in empids:
