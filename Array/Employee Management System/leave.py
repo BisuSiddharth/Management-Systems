@@ -62,6 +62,29 @@ leave_reasons = [
     "Personal commitment"
 ]
 
+leave_rejection_reasons = [
+    None,                       
+    None,                       
+    "Insufficient staffing",    
+    None,                       
+    None,                       
+    None,                       
+    None,                       
+    None,                       
+    "Project deadline conflict",
+    None,                       
+    None,                       
+    None,                       
+    None,                       
+    "Leave quota exhausted",    
+    None,                       
+    None,                       
+    None,                       
+    None,                       
+    "Critical team workload",   
+    None                        
+]
+
 leave_status = [
     "Pending", "Approved", "Rejected", "Pending", "Approved",
     "Approved", "Pending", "Approved", "Rejected", "Pending",
@@ -117,12 +140,10 @@ def applyLeave(empid, start_date, end_date, leave_type, reason):
         print("Start date cannot be after end date!")
         return None
 
-    # 4. Validate reason
     if not reason or not reason.strip():
         print("Leave reason cannot be empty!")
         return None
 
-    # 5. Check overlapping leave requests
     for i in range(len(leave_ids)):
 
         if leave_empids[i] != empid:
@@ -139,7 +160,6 @@ def applyLeave(empid, start_date, end_date, leave_type, reason):
             leave_end_dates[i], "%Y-%m-%d"
         ).date()
 
-        # Two date ranges overlap
         if start <= existing_end and end >= existing_start:
             print(
                 f"Leave overlaps with existing request "
@@ -147,7 +167,6 @@ def applyLeave(empid, start_date, end_date, leave_type, reason):
             )
             return None
 
-    # 6. Calculate applicable leave days
     total_leave_days = 0
     current_date = start
 
@@ -170,10 +189,8 @@ def applyLeave(empid, start_date, end_date, leave_type, reason):
         print("No applicable leave days in the selected period!")
         return None
 
-    # 7. Generate Leave ID
     leave_id = max(leave_ids, default=500) + 1
 
-    # 8. Store leave request
     leave_ids.append(leave_id)
     leave_empids.append(empid)
     leave_types.append(leave_type)
@@ -315,5 +332,37 @@ def approveLeave(leave_id):
     print(f"Leave Request[{leave_id}] Approved Successfully!")
     print(f"Employee ID: {empid}")
     print(f"Attendance Updated for {len(dates_to_update)} Days")
+
+    return True
+
+
+
+def rejectLeave(leave_id, rejection_reason):
+
+    if leave_id not in leave_ids:
+        print("Leave Request does not exist!")
+        return False
+
+    index = leave_ids.index(leave_id)
+
+    if leave_status[index] != "Pending":
+        print(
+            f"Cannot reject this request! "
+            f"Current Status: {leave_status[index]}"
+        )
+        return False
+
+    if not isinstance(rejection_reason, str) or not rejection_reason.strip():
+        print("Rejection reason cannot be empty!")
+        return False
+
+    leave_status[index] = "Rejected"
+    leave_rejection_reasons[index] = rejection_reason.strip()
+
+    print("\nLeave Request Rejected Successfully!")
+    print(f"Leave ID: {leave_id}")
+    print(f"Employee ID: {leave_empids[index]}")
+    print(f"Rejection Reason: {leave_rejection_reasons[index]}")
+    print(f"Status: {leave_status[index]}")
 
     return True
